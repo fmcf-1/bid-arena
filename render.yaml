@@ -1,0 +1,9 @@
+services:
+ - type: web
+    name: bid-arena
+    runtime: node
+    plan: free
+    buildCommand: "cat bid-arena.part0* | base64 -d > /tmp/bid-arena.zip && unzip -oq /tmp/bid-arena.zip -d . && cd bid-arena && npm install"
+    startCommand: "cd bid-arena && npm start"
+    healthCheckPath: /health
+    autoDeploy: true
