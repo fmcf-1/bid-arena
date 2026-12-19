@@ -1,0 +1,11 @@
+const fs = require('fs');
+const zlib = require('zlib');
+const cp = require('child_process');
+const parts = ['payload.01','payload.02','payload.03','payload.04'];
+const encoded = parts.map(p => fs.readFileSync(p,'utf8').trim()).join('');
+const archive = '.bid-arena.tar.gz';
+fs.writeFileSync(archive, zlib.gunzipSync(Buffer.from(encoded,'base64')));
+cp.execFileSync('tar',['-xzf',archive,'--strip-components=1']);
+fs.unlinkSync(archive);
+for (const p of parts) fs.unlinkSync(p);
+console.log('BID ARENA source files restored.');
