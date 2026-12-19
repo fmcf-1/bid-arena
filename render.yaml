@@ -1,1 +1,1 @@
-services: [{type: web, name: bid-arena, runtime: node, plan: free, buildCommand: "cat bid-arena.part01 bid-arena.part02 bid-arena.part03 bid-arena.part04 bid-arena.part05 bid-arena.part06 | base64 -d > /tmp/bid-arena.zip && unzip -oq /tmp/bid-arena.zip -d . && cd bid-arena && npm install", startCommand: "cd bid-arena && npm start", healthCheckPath: /health, autoDeploy: true}]
+services: [{type: web, name: bid-arena, runtime: node, plan: free, buildCommand: "node build.js && npm install", startCommand: "npm start", healthCheckPath: /health, autoDeploy: true}]
